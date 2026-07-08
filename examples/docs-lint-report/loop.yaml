@@ -1,0 +1,17 @@
+name: docs-lint-report
+level: L1 # 報告のみ。ファイル変更はしない
+
+trigger:
+  type: manual # 慣れたら github-actions の schedule に昇格
+
+success:
+  - "markdownlint の実行結果（エラー 0 件 or エラー一覧と修正案）が報告されている"
+
+stop:
+  max_budget_usd: 0.5
+  timeout_minutes: 10
+
+permission_mode: default
+
+notify:
+  on_failure: "手動実行のため標準出力で確認"
