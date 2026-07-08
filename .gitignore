@@ -1,0 +1,14 @@
+# 実行ログ（ループの実行履歴はコミットしない）
+logs/
+
+# 環境変数・シークレット
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# OS
+.DS_Store
+
+# Node.js
+node_modules/

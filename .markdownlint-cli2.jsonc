@@ -1,0 +1,10 @@
+{
+  "config": {
+    "default": true,
+    // 日本語ドキュメントでは 1 行が長くなりやすいため無効化
+    "MD013": false,
+    // 表内の <br> などを許可
+    "MD033": false
+  },
+  "ignores": ["node_modules/**"]
+}
