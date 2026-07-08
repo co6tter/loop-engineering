@@ -1,0 +1,25 @@
+# ループ定義テンプレート
+# 1 ループ = 1 ディレクトリ（loop.yaml + prompt.md）
+name: template
+level: L1 # L1=報告のみ / L2=検証付き修正 / L3=無人実行（docs/04 参照）
+
+trigger:
+  type: manual # manual | cron | github-actions
+  schedule: "" # cron 式（type が cron / github-actions の場合）
+
+# 機械的に検証できる成功条件を書く（「〜な気がする」は不可）
+success:
+  - "（例: markdownlint のエラーが 0 件である）"
+
+# 停止条件（複数の独立した出口を必ず設ける。docs/02 参照）
+stop:
+  max_budget_usd: 1.0 # 予算キャップ（ループ税対策）
+  timeout_minutes: 15 # 実行時間の上限
+
+# 権限モード: default | acceptEdits | bypassPermissions
+# CI サンドボックス内の無人実行以外で bypassPermissions を使わないこと
+permission_mode: default
+
+# 失敗時のエスカレーション先（人間への通知）
+notify:
+  on_failure: "（例: Slack #ai-loops / GitHub Issue 起票）"
